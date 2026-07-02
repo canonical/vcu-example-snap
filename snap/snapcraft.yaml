@@ -51,11 +51,11 @@ slots:
         - $SNAP/data/vcu/bitstreams
 apps:
   init:
-    command: bin/fpgad_cli_wrapper.py --platform xlnx-sys load overlay /snap/vcu-example/current/data/vcu-bitstreams/kv260-smartcam.dtbo
+    command: cli/fpgad_cli_wrapper.py --platform xlnx-sys load overlay /snap/vcu-example/current/data/vcu-bitstreams/kv260-smartcam.dtbo
     plugs:
       - fpgad-dbus
   deinit:
-    command: bin/fpgad_cli_wrapper.py --platform xlnx-sys remove overlay
+    command: cli/fpgad_cli_wrapper.py --platform xlnx-sys remove overlay
     plugs:
       - fpgad-dbus
   omx-decoder:
@@ -72,10 +72,11 @@ apps:
       - allegro-access
 parts:
   cli_wrapper:
-    plugin: dump
-    source: bin
-    organize:
-      "fpgad_cli_wrapper.py": bin/fpgad_cli_wrapper.py
+    plugin: nil
+    stage-snaps:
+      - fpgad/latest/edge
+    stage:
+      - cli/fpgad_cli_wrapper.py
   xilinx-vcu-ctrl:
     plugin: nil
     stage-packages:
