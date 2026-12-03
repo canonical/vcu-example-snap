@@ -33,8 +33,6 @@ sudo snap connect vcu-example:fpgad-dbus fpgad:daemon-dbus
 sudo snap connect vcu-example:allegro-access amd-kria:allegro
 ```
 
-TODO: is it possible to autoconnect in model or gadget?
-
 ### 1. Load the kernel module
 
 The `dmaproxy` module must be loaded before using the VCU:
