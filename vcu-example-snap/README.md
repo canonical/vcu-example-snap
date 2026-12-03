@@ -1,4 +1,5 @@
-# TODO: rewrite this to separate 
+# TODO: rewrite this to just be about the snap itself, and then separate the "how to do the tutorial" instructions a dir above
+
 # vcu-example
 
 A snap demonstrating Video Codec Unit (VCU) functionality on Xilinx ZynqMP KV260 platforms. It packages the Xilinx VCU userspace libraries alongside OMX and ctrlsw encoder/decoder utilities, and manages FPGA overlay loading via [fpgad](https://github.com/canonical/fpgad).
@@ -17,8 +18,6 @@ Install the snap locally (it is not yet published to the Snap Store):
 ```shell
 sudo snap install vcu-example*.snap --dangerous
 ```
-
-
 
 ## Usage
 
