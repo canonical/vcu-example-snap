@@ -1,0 +1,70 @@
+name: xilinx-kernel
+adopt-info: xilinx-vcu
+grade: stable
+summary: The Canonical Xilinx ZynqMP Kernel with allegro support
+description: The Canonical Xilinx ZynqMP Kernel as a snap with allegro support
+type: kernel
+confinement: strict
+build-base: core24
+
+components:
+  xilinx-vcu:
+    type: kernel-modules
+    summary: Xilinx VCU kernel modules and firmware
+    description: DKMS Xilinx VCU modules and firmware blobs
+
+package-repositories:
+  - type: apt
+    ppa: ubuntu-xilinx/default
+  - type: apt
+    url: http://ports.ubuntu.com/ubuntu-ports
+    suites:
+      - noble
+      - noble-updates
+      # TODO: remove this once the linux-image-uc-xilinx package has made its
+      # way into noble/noble-updates
+      - noble-proposed
+    components:
+      - main
+      - universe
+    architectures: [arm64]
+    key-id: F6ECB3762474EDA9D21B7022871920D1991BC93C
+
+platforms:
+  arm64:
+
+parts:
+  kernel:
+    plugin: nil
+    stage-snaps: [xilinx-kernel/24/edge]
+
+  xilinx-vcu:
+    plugin: nil
+    after: [kernel]
+    build-packages:
+      - dkms
+      - software-properties-common
+      - xilinx-vcu-modules
+    stage-packages: [linux-firmware-xilinx-vcu]
+    override-build: |
+      KERNEL_RELEASE="$(basename $(ls "${CRAFT_STAGE}"/modules))"
+
+      apt-get install -y linux-headers-"${KERNEL_RELEASE}"
+
+      dkms build --no-depmod -k "${KERNEL_RELEASE}" xilinx-vcu-modules/2024.1
+
+      # Copy across the built modules
+      install -Dm0644 -t "${CRAFT_PART_INSTALL}"/lib/modules/"${KERNEL_RELEASE}"/updates/dkms/ \
+        /var/lib/dkms/xilinx-vcu-modules/kernel-"${KERNEL_RELEASE}"-aarch64/module/*.ko
+
+      # Firmware blobs are in CRAFT_PART_INSTALL from stage-packages
+      mkdir -p "${CRAFT_PART_INSTALL}"/firmware
+      mv "${CRAFT_PART_INSTALL}"/lib/firmware/* "${CRAFT_PART_INSTALL}"/firmware/
+
+      depmod -b "${CRAFT_PART_INSTALL}" "${KERNEL_RELEASE}"
+
+      craftctl set version="${KERNEL_RELEASE}"
+      craftctl set grade="devel"
+    organize:
+      lib/firmware: (component/xilinx-vcu)/firmware
+      lib/modules: (component/xilinx-vcu)/modules

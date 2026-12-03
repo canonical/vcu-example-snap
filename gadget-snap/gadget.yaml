@@ -1,0 +1,64 @@
+device-tree-origin: kernel
+volumes:
+  kria:
+    schema: mbr
+    bootloader: u-boot
+    structure:
+      - name: ubuntu-seed
+        role: system-seed
+        filesystem: vfat
+        filesystem-label: ubuntu-seed
+        type: 0C
+        size: 1200M
+        content:
+          - name: device-trees
+            source: $kernel:dtbs/dtbs/xilinx/
+            target: /
+            update:
+              edition: 1
+          - name: bootscript
+            source: boot.scr
+            target: /
+            update:
+              edition: 1
+      - name: ubuntu-boot
+        role: system-boot
+        filesystem: vfat
+        filesystem-label: ubuntu-boot
+        type: 0C
+        # whats the appropriate size?
+        size: 512M
+        content:
+          - name: device-trees
+            source: $kernel:dtbs/dtbs/xilinx/
+            target: /
+            update:
+              edition: 1
+          # no need to update via gadget since it will be populated by snapd
+          - source: boot.sel
+            target: uboot/ubuntu/boot.sel
+      # TODO: check kria bootfw if it supports GPT before converting this gadget to GPT
+      - name: ubuntu-save
+        role: system-save
+        filesystem: ext4
+        type: 83
+        size: 128M
+      - name: ubuntu-data
+        role: system-data
+        filesystem: ext4
+        type: 83
+        # XXX: make auto-grow to partition
+        size: 1500M
+        content:
+          - source: /usr/local/bin/update_misc_config.py
+            target: /system-data/usr/local/bin/update_misc_config.py
+            update:
+              edition: 1
+          - source: /etc/systemd/system/update-misc-config.service
+            target: /system-data/etc/systemd/system/update-misc-config.service
+            update:
+              edition: 1
+          - source: /etc/systemd/system/multi-user.target.wants/update-misc-config.service
+            target: /system-data/etc/systemd/system/multi-user.target.wants/update-misc-config.service
+            update:
+              edition: 1

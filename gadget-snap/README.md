@@ -1,0 +1,3 @@
+# Building the Gadget Snap
+
+ALSO ADD NOTE ABOUT WHY HOW AND WHERE TO ADD SLOTS

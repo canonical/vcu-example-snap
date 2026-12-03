@@ -1,0 +1,11 @@
+[Unit]
+Description=update-misc-config
+Before=network-pre.target
+Wants=network-pre.target
+
+[Service]
+ExecStart=/usr/bin/python3 /writable/system-data/usr/local/bin/update_misc_config.py
+
+[Install]
+WantedBy=multi-user.target
+

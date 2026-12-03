@@ -1,3 +1,4 @@
+# TODO: rewrite this to separate 
 # vcu-example
 
 A snap demonstrating Video Codec Unit (VCU) functionality on Xilinx ZynqMP KV260 platforms. It packages the Xilinx VCU userspace libraries alongside OMX and ctrlsw encoder/decoder utilities, and manages FPGA overlay loading via [fpgad](https://github.com/canonical/fpgad).

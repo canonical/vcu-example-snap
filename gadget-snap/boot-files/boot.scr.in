@@ -1,0 +1,123 @@
+# The ubuntu-seed partition
+setenv seedpart 1
+# The ubuntu-boot partition
+setenv bootpart 2
+setenv console "console=ttyPS1,115200"
+setenv bootdevtype "${devtype}"
+setenv bootdev "${devnum}"
+
+# Ubuntu Core config
+setenv kernel_file_name         "kernel.img"
+setenv kernel_addr_r            0x10000000
+setenv kernel_bootpart          "${seedpart}"
+setenv core_state               "/uboot/ubuntu/boot.sel"
+setenv kernel_vars              "snap_kernel snap_try_kernel kernel_status"
+setenv recovery_vars            "snapd_recovery_mode snapd_recovery_system snapd_recovery_kernel"
+setenv snapd_recovery_mode      "install"
+
+setenv bootargs "${console} ${bootargs} fixrtc earlycon rw"
+
+echo "Loading ubuntu-seed configuration..."
+load ${bootdevtype} ${bootdev}:${seedpart} ${scriptaddr} ${core_state}
+env import -c ${scriptaddr} ${filesize} ${recovery_vars}
+
+
+# Legacy KV260 U-Boot was not eliminating a space at the end of the card1_name variable
+# e.g. card1_name is "SCK-KV-G ", not "SCK-KV-G"
+# Force drop of the extra space character by setenv for backward compatibility
+setenv card1_name $card1_name
+if test "${board_name}" = "SMK-K24-XCL2G"; then
+    setenv card1_name SCK-KD-G
+fi
+
+# Check for KR/KV260 board and choose the proper device tree
+if test "${card1_name}" = "SCK-KV-G" || test "${card1_name}" = "SCK-KR-G" || test "${card1_name}" = "SCK-KD-G"; then
+    echo "Selecting DT for Kria boards"
+    if test "${card1_name}" = "SCK-KV-G"; then
+        setenv kria "KV"
+        if test "${card1_rev}" = "Z" || test "${card1_rev}" = "A"; then
+            # revA dtb also supports revZ boards
+            boot_conf=#conf-smk-k26-revA-sck-kv-g-revA
+        elif test "${card1_rev}" = "B" || test "${card1_rev}" = "1" || test "${card1_rev}" = "2"; then
+            # revB dtb also supports rev1 and rev2 boards
+            boot_conf=#conf-smk-k26-revA-sck-kv-g-revB
+        else
+            # fallback to latest dtb
+            boot_conf=#conf-smk-k26-revA-sck-kv-g-revB
+        fi
+
+    elif test "${card1_name}" = "SCK-KR-G"; then
+        setenv kria "KR"
+        if test "${card1_rev}" = "B" || test "${card1_rev}" = "1"; then
+            # revB dtb also supports rev1 dtb
+            boot_conf=#conf-smk-k26-revA-sck-kr-g-revB
+        elif test "${card1_rev}" = "A"; then
+            boot_conf=#conf-smk-k26-revA-sck-kr-g-revA
+        else
+            # fallback to latest dtb
+            boot_conf=#conf-smk-k26-revA-sck-kr-g-revB
+        fi
+    elif test "${card1_name}" = "SCK-KD-G"; then
+        setenv kria "KD"
+        boot_conf=#conf-smk-k24-revA-kd-g-revA
+    else
+        # fallback dtb
+        setenv kria "KV"
+        boot_conf=#conf-zynqmp-smk-k26-revA
+        echo "The detected Kria board is not in the supported list"
+    fi
+    echo "Kria DT: ${boot_conf}"
+fi
+
+if test $kria = "KD"; then
+  cma="512M"
+elif  test -n $kria; then
+  cma="800M"
+fi
+
+if test -n $cma; then
+  echo "cma=${cma}"
+  setenv bootargs "${bootargs} cma=${cma}"
+fi
+
+echo "Snapd boot mode: ${snapd_recovery_mode}"
+
+if test "${snapd_recovery_mode}" = "run"
+then
+    echo "Loading ubuntu-boot configuration..."
+    setenv bootargs "${bootargs} snapd_recovery_mode=${snapd_recovery_mode}"
+    setenv kernel_bootpart "${bootpart}"
+
+    load ${bootdevtype} ${bootdev}:${kernel_bootpart} ${scriptaddr} ${core_state}
+    env import -c ${scriptaddr} ${filesize} ${kernel_vars}
+    setenv kernel_name ${snap_kernel}
+
+    if test -n "${kernel_status}"; then
+        if test "${kernel_status}" = "try"; then
+            if test -n "${snap_try_kernel}"; then
+                setenv kernel_status "trying"
+                setenv kernel_name "${snap_try_kernel}"
+            fi;
+        elif test "${kernel_status}" = "trying"; then
+            setenv kernel_status ""
+        fi;
+        env export -c ${scriptaddr} ${kernel_vars}
+        save ${bootdevtype} ${bootdev}:${kernel_bootpart} ${scriptaddr} ${core_state} ${filesize}
+    fi;
+    setenv kernel_prefix "/uboot/ubuntu/${kernel_name}"
+else
+    # kernel_prefix within the seed partition to the boot files
+    setenv bootargs "snapd_recovery_mode=${snapd_recovery_mode} snapd_recovery_system=${snapd_recovery_system} ${bootargs}"
+    setenv kernel_prefix "/systems/${snapd_recovery_system}/kernel"
+fi
+
+if test "${card1_name}" = "SCK-KR-G" || test "${card1_name}" = "SCK-KV-G" || test "${card1_name}" = "SCK-KD-G"; then
+    setenv bootargs "${bootargs} console=tty1 clk_ignore_unused uio_pdrv_genirq.of_id=generic-uio xilinx_tsn_ep.st_pcp=4"
+else
+    setenv bootargs "${bootargs} console=tty1 uio_pdrv_genirq.of_id=generic-uio"
+fi
+
+echo "Loading ${kernel_prefix}/${kernel_file_name} from partition ${kernel_bootpart} ..."
+load ${bootdevtype} ${bootdev}:${kernel_bootpart} ${kernel_addr_r} "${kernel_prefix}/${kernel_file_name}"
+
+bootm ${kernel_addr_r}${boot_conf} ${kernel_addr_r}${boot_conf} ${kernel_addr_r}${boot_conf}

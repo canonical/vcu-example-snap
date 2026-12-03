@@ -1,0 +1,49 @@
+name: amd-kria
+version: 24-1
+summary: AMD-Xilinx Kria gadget snap
+description: |
+  Support files for booting AMD-Xilinx Kria.
+type: gadget
+base: core24
+assumes: [kernel-assets]
+platforms:
+  arm64:
+    build-on: [amd64, arm64]
+compression: lzo
+confinement: strict
+grade: stable
+slots:
+  allegro:
+    interface: custom-device
+    custom-device: allegroIP
+    devices:
+      - /dev/allegroDecodeIP
+      - /dev/allegroIP
+      - /dev/dmaproxy
+    udev-tagging:
+      - kernel: allegroDecodeIP
+        subsystem: allegro_decode_class
+      - kernel: allegroIP
+        subsystem: allegro_encode_class
+      - kernel: dmaproxy
+        subsystem: char
+parts:
+  # File required by Ubuntu Core
+  boot-sel:
+    plugin: nil
+    build-packages:
+      - u-boot-tools
+    override-build: |
+      mkenvimage -r -s 4096 -o ${CRAFT_PART_INSTALL}/boot.sel - < /dev/null
+  boot-scr:
+    plugin: nil
+    source: boot-files
+    override-build: |
+      touch ${CRAFT_PART_INSTALL}/uboot.conf
+      mkimage -A arm64 -T script -C none -n 'Boot Script' -d boot.scr.in ${CRAFT_PART_INSTALL}/boot.scr
+    build-packages:
+      - sed
+      - u-boot-tools
+  oem-limerick-kria-meta:
+    plugin: dump
+    source: network-override-files
