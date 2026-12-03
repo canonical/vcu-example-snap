@@ -1,0 +1,30 @@
+name: Build snap
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build snap (arm64)
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Pack snap
+        id: pack
+        uses: canonical/craft-actions/snapcraft/pack@v1.1.0
+
+      - name: Upload snap artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vcu-example-snap-arm64
+          path: ${{ steps.pack.outputs.snaps }}
+          if-no-files-found: error
