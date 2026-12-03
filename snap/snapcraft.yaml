@@ -47,11 +47,11 @@ slots:
         - $SNAP/data/vcu/bitstreams
 apps:
   init:
-    command: bin/fpgad_cli --platform universal load overlay /snap/vcu-example/current/data/vcu-bitstreams/kv260-smartcam.dtbo
+    command: cli/fpgad_cli --platform xlnx-sys load overlay /snap/vcu-example/current/data/vcu-bitstreams/kv260-smartcam.dtbo
     plugs:
       - fpgad-dbus
   deinit:
-    command: bin/fpgad_cli --platform universal remove overlay
+    command: cli/fpgad_cli --platform xlnx-sys remove overlay 
     plugs:
       - fpgad-dbus
   omx-decoder:
@@ -72,7 +72,7 @@ parts:
     stage-snaps:
       - fpgad/latest/edge
     stage:
-      - bin/fpgad_cli
+      - cli/fpgad_cli
   xilinx-vcu-ctrl:
     plugin: nil
     stage-packages:
