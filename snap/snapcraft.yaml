@@ -9,8 +9,6 @@ confinement: strict
 version: 0.12-0xlnx2
 platforms:
   arm64:
-    build-on: [ arm64, amd64 ]
-    build-for: [ arm64 ]
 package-repositories:
   # ubuntu-xilinx/default (noble): provides VCU userspace matching Noble kernel modules
   - type: apt
@@ -96,4 +94,4 @@ parts:
     override-build: |
       mkdir -p $SNAPCRAFT_PART_INSTALL/data/vcu-bitstreams
       cp -a /lib/firmware/xilinx/kv260-smartcam/. $SNAPCRAFT_PART_INSTALL/data/vcu-bitstreams/
-      mv $SNAPCRAFT_PART_INSTALL/data/vcu-bitstreams/kv260-smartcam.bin $SNAPCRAFT_PART_INSTALL/data/vcu-bitstreams/kv260-smartcam.bit.bin 
+      mv $SNAPCRAFT_PART_INSTALL/data/vcu-bitstreams/kv260-smartcam.bin $SNAPCRAFT_PART_INSTALL/data/vcu-bitstreams/kv260-smartcam.bit.bin
