@@ -3,8 +3,8 @@
   "series": "16",
   "model": "ubuntu-core-24-kria-arm64-dangerous",
   "architecture": "arm64",
-  "authority-id": "canonical",
-  "brand-id": "canonical",
+  "authority-id": "TANPRKb1wATOY2gwVQQoRy5cu9fFm6MA",
+  "brand-id": "TANPRKb1wATOY2gwVQQoRy5cu9fFm6MA",
   "timestamp": "2025-08-08T11:11:34+00:00",
   "base": "core24",
   "grade": "dangerous",
@@ -19,7 +19,12 @@
       "name": "xilinx-kernel",
       "type": "kernel",
       "default-channel": "24/edge",
-      "id": "IRohXhO5H6v6PRASiH1rMhXZT1rprwZc"
+      "id": "IRohXhO5H6v6PRASiH1rMhXZT1rprwZc",
+      "components": {
+        "xilinx-vcu": {
+          "presence": "optional"
+        }
+      }
     },
     {
       "name": "core24",
@@ -44,6 +49,10 @@
       "type": "app",
       "default-channel": "latest/edge",
       "id": "6EV0Xg8BtRaQWfkdtdIrXU3mTEl539q9"
+    },
+    {
+      "name": "vcu-example",
+      "type": "app"
     }
   ]
 }

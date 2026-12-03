@@ -1,7 +1,7 @@
 type: model
-authority-id: canonical
+authority-id: TANPRKb1wATOY2gwVQQoRy5cu9fFm6MA
 series: 16
-brand-id: canonical
+brand-id: TANPRKb1wATOY2gwVQQoRy5cu9fFm6MA
 model: ubuntu-core-24-kria-arm64-dangerous
 architecture: arm64
 base: core24
@@ -13,6 +13,9 @@ snaps:
     name: amd-kria
     type: gadget
   -
+    components:
+      xilinx-vcu:
+        presence: optional
     default-channel: 24/edge
     id: IRohXhO5H6v6PRASiH1rMhXZT1rprwZc
     name: xilinx-kernel
@@ -37,16 +40,19 @@ snaps:
     id: 6EV0Xg8BtRaQWfkdtdIrXU3mTEl539q9
     name: fpgad
     type: app
+  -
+    name: vcu-example
+    type: app
 timestamp: 2025-08-08T11:11:34+00:00
-sign-key-sha3-384: 9tydnLa6MTJ-jaQTFUXEwHl1yRx7ZS4K5cyFDhYDcPzhS7uyEkDxdUjg9g08BtNn
+sign-key-sha3-384: kOF7egdy5-8ZO6BvDGXLfvhNPWCkLuJkjM3LX1kqqKQSQxMSCA0RVowyv6P_sS7G
 
-AcLBXAQAAQoABgUCaK6R+wAKCRDgT5vottzAEi0tEACpAzWZU0sRcdqGjSAw9INevPJWQM9LUbIr
-EA4g9CO/g34GUHi6cWPMvZMFNDr7fH9jXewH6wTKwowWXHRFEkIbgmyMdAAgePgoi1+c4Y3kHs5z
-ekg97SVOL/ZCEvYrFqapG+XuEG4HLBbk2Z706dYF2Xf5QKc0dG2WY8wzlPQinwyN8kB4bZXOgeVe
-4fW8drII7u66eLWbux/ab1rqTVLeArakcpeobQ50LtcC3xoAf8DMBJ/19/PBpRMWRj+weOAGkh1g
-GJOpTDsuQ/vDVrporAS97E9/+VP9fyO7jOq8CWmfjSiKrueiD0xMndP67RyXR3zQQAhxRICnirgN
-Or38oxO46wtnDhx8dE/RZh0AXRWgyAZ0hmy2V6msH7aag5zMn15I8CYbzowY7i/6IYdZRGx5vTy8
-ubQ4RxgQxXh33CMgbyGLyU2xoy1Kw8cgSvvwxICTmP+5Lf9048xzFqy2AYLFPvqpgjYYtYPf1gJE
-SbpNmorEFdOpa89c2lDkURxT+DWIW3s5aqd7Dum/NdsZ/AZ3wC3KzCuQnWb2UsxN7Xh81R7S4/aq
-LEDYWk69sgNihsW0Z5Qhvdl7NS1aYvf+W+6tQXAYI0YmH2LjyjRLV+WcHvCo/qfALedqzQsn858i
-hfutc56hLBHZEIkYD+hzYdWMVzgfdKk3GyJGPpHg7A==
+AcLBcwQAAQoAHRYhBOh8oTSoDzNv13P+1azI1nAi524sBQJrEYDrAAoJEKzI1nAi524snTsP/jZO
+1i+WUn1Ck2FLMbk8mkUX2kCuRBV6M+xhPF1BL0khWg8NZ/KPTsooC8GGqcPERF++iI8ZFQX9O/KG
+W/zHCq4O2lDPOgHJC0HU7lg9xO5CwcbdcPzXMJAaKwRKPXVWudhqkumLm+wPhh5qxf9QyZmegu4S
+NlvLZb81WcyUmZCMFGQEGhNwLYzxkdH9RfOGQFdQpWYnBt9XolTQg5Szf0muK89js6HhVC7aAGv3
+W1N+H/HbEsCyBvNLrO2kP5dyYYeedvw2yOyfKId6kK7Xw5w5+OA6MYxzy7K3qmOY3nAfTpIdl2nD
+NLxrAYxkscKKE5E2DEMrhcOEj3NCEWKlbSH9IxbEbLlntggOaVGcDpwZ8ENXMxd1DPZkRaF1tK8+
+xgxC9gGpi4eeW2bKCBv3nymwxxmHPygj1fWTB0UyhPUJsNpntpC0gcDFnMWdCKwWy+Zf8P0tB6+r
+5G0/ldr1B3YOFVmEpcvdjKa7tTgA1XRC1gOFEkuf4pnSBVoIkNOao2St7w3HANCm4w3aKYVJapW1
+AKDoFNkLDq3lHNuKODQ+m/MlbTRRBqcNLQ7m60DIeEzhQqoTr+lFLSaKyVMcLseFKBtEQHju6eyB
+2KyeGZamrd/rwIuEmZ3uU8LYi9K4gl4GdwOEE2UdMZOeHJSREJJ8XbFR1nTM8c17YqWgYgbJ
